@@ -1,6 +1,6 @@
-# Примеры кода Paged 3.4 #
+# Примеры кода Paged 3.4
 
-### Пример 1: ###
+## Пример 1
 
 PHP код:
 
@@ -38,25 +38,19 @@ foreach ($paged->getList() as $num) {
 <a href="?page=10" title="Page 10">10</a>
 ```
 
-### Пример 2: ###
+## Пример 2
 
 PHP код:
 
 ```php
 include 'PagedNumbers.php';
 
-try {
-	$paged = PagedNumbers::create(10)
-		// длинна списка страниц
-		->setListLength(5);
+$paged = PagedNumbers::create(10)
+	// длинна списка страниц
+	->setListLength(5);
 
-	if (isset($_GET['page'])) {
-		$paged->setActive($_GET['page']);
-	}
-
-} catch (Exception $e) {
-	// при составлении структуры допущена ошибка
-	exit('Error: '.$e->getMessage());
+if (isset($_GET['page'])) {
+	$paged->setActive($_GET['page']);
 }
 
 // список страниц не пустой
@@ -100,23 +94,16 @@ if (!$paged->isEmptyList()) {
 <a href="?page=2" title="Next">Next</a>
 ```
 
-### Пример 3: ###
+## Пример 3
 
 PHP код:
 
 ```php
 include 'PagedLinks.php';
 
-try {
-	$paged = PagedLinks::create(10);
-		// длинна списка страниц
-		->setListLength(5);
-
-} catch (Exception $e) {
-	// при составлении структуры допущена ошибка
-	exit('Error: '.$e->getMessage());
-}
-
+$paged = PagedLinks::create(10);
+	// длинна списка страниц
+	->setListLength(5);
 
 // список страниц не пустой
 if (!$paged->isEmptyList()) {
